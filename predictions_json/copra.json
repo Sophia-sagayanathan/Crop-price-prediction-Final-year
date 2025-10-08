@@ -1,0 +1,74 @@
+[
+  {
+    "month": "Apr 2025",
+    "price": 205.49,
+    "percent_change": 0.0,
+    "estimated_price": 8497.32
+  },
+  {
+    "month": "May 2025",
+    "price": 206.09,
+    "percent_change": 0.29,
+    "estimated_price": 8522.13
+  },
+  {
+    "month": "Jun 2025",
+    "price": 206.56,
+    "percent_change": 0.23,
+    "estimated_price": 8541.56
+  },
+  {
+    "month": "Jul 2025",
+    "price": 206.21,
+    "percent_change": -0.17,
+    "estimated_price": 8527.09
+  },
+  {
+    "month": "Aug 2025",
+    "price": 206.26,
+    "percent_change": 0.02,
+    "estimated_price": 8529.16
+  },
+  {
+    "month": "Sep 2025",
+    "price": 204.1,
+    "percent_change": -1.05,
+    "estimated_price": 8439.84
+  },
+  {
+    "month": "Oct 2025",
+    "price": 199.32,
+    "percent_change": -2.34,
+    "estimated_price": 8242.18
+  },
+  {
+    "month": "Nov 2025",
+    "price": 200.14,
+    "percent_change": 0.41,
+    "estimated_price": 8276.09
+  },
+  {
+    "month": "Dec 2025",
+    "price": 201.76,
+    "percent_change": 0.81,
+    "estimated_price": 8343.08
+  },
+  {
+    "month": "Jan 2026",
+    "price": 206.88,
+    "percent_change": 2.54,
+    "estimated_price": 8554.8
+  },
+  {
+    "month": "Feb 2026",
+    "price": 203.91,
+    "percent_change": -1.44,
+    "estimated_price": 8431.98
+  },
+  {
+    "month": "Mar 2026",
+    "price": 206.38,
+    "percent_change": 1.21,
+    "estimated_price": 8534.12
+  }
+]

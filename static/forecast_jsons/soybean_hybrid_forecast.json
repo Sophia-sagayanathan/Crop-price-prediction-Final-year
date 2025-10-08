@@ -1,0 +1,50 @@
+[
+    {
+        "date": "2025-04-01",
+        "estimated_price": 150.9
+    },
+    {
+        "date": "2025-05-01",
+        "estimated_price": 151.27
+    },
+    {
+        "date": "2025-06-01",
+        "estimated_price": 149.9
+    },
+    {
+        "date": "2025-07-01",
+        "estimated_price": 151.38
+    },
+    {
+        "date": "2025-08-01",
+        "estimated_price": 149.89
+    },
+    {
+        "date": "2025-09-01",
+        "estimated_price": 146.95
+    },
+    {
+        "date": "2025-10-01",
+        "estimated_price": 145.9
+    },
+    {
+        "date": "2025-11-01",
+        "estimated_price": 145.95
+    },
+    {
+        "date": "2025-12-01",
+        "estimated_price": 145.51
+    },
+    {
+        "date": "2026-01-01",
+        "estimated_price": 142.36
+    },
+    {
+        "date": "2026-02-01",
+        "estimated_price": 146.86
+    },
+    {
+        "date": "2026-03-01",
+        "estimated_price": 149.51
+    }
+]

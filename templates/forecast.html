@@ -1,0 +1,220 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ commodity }} Forecast</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    </head>
+
+    <body class="bg-white text-dark" id="mainBody">
+        
+    <script>
+    console.log("Actuals:", {{ actuals | tojson }});
+    console.log("Forecasts:", {{ forecasts | tojson }});
+    </script>
+
+    <div class="container mt-5 mb-5">
+    <div class="card shadow-lg p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">🌾 {{ commodity }} Price Forecast</h2>
+        <!-- View District Prices Button -->
+            <a href="{{ url_for('show_district_prices', commodity=commodity.lower()) }}">
+            <button class="btn btn-info mt-3">
+                View District-wise Prices
+            </button>
+            </a>
+            
+        <button id="darkToggle" class="btn btn-outline-dark">🌙 Dark Mode</button>
+        </div>
+
+        <p class="text-center text-muted">Forecasts starting from {{ forecast_start_date }}</p>
+
+        <div class="row g-4 mt-4">
+        <div class="col-md-4 text-center">
+            <img src="{{ url_for('static', filename=crop_details.image) }}" class="img-fluid crop-image" alt="{{ commodity }}">
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4 class="mb-2">Current Price: ₹{{ crop_details.price }} per quintal</h4>
+                {% if forecasts.hybrid %}
+                <h4>Estimated Price After 12 Months: ₹{{ forecasts.hybrid[-1].estimated_price }}</h4>
+                {% endif %}
+                <h5>Crop Type: {{ crop_details.crop_type }}</h5>
+            </div>
+            </div>
+            <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="section-title">🌍 Cultivation & 📈 Export Locations</h5>
+                <p><strong>Cultivation Regions:</strong> {{ crop_details.locations | join(', ') }}</p>
+                <p><strong>Export Destinations:</strong> {{ crop_details.export_places | join(', ') }}</p>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Forecast Table -->
+        <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h5 class="text-center mb-3">📅 Forecast Data for {{ commodity }}</h5>
+            <button id="exportCsv" class="btn btn-outline-primary mb-3">⬇️ Export Table as CSV</button>
+            <table class="table table-bordered" id="forecastTable">
+            <thead>
+                <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Price (₹)</th>
+                <th scope="col">% Change</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in forecasts.hybrid %}
+                <tr>
+                <td>{{ data.month }}</td>
+                <td>₹{{ data.estimated_price | round(2) }}</td>
+                <td>
+                    {% if data.percent_change is not none %}
+                    {{ data.percent_change }}%
+                    {% else %}
+                    N/A
+                    {% endif %}
+                </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            </table>
+        </div>
+        </div>
+
+        <!-- Forecast Chart -->
+        <div class="card shadow-sm mt-4 p-3">
+        <h5 class="text-center mb-3">📈 Actual vs Forecasts (WPI)</h5>
+        <canvas id="hybridChart" height="400"></canvas>
+        </div>
+    </div>
+    </div>
+
+    <script>
+    // Forecast Chart Setup
+    const ctxHybrid = document.getElementById('hybridChart').getContext('2d');
+    const hybridChart = new Chart(ctxHybrid, {
+    type: 'line',
+    data: {
+        labels: {{ hybrid_months | tojson }},
+        datasets: [
+        {
+            label: 'Actual WPI',
+            data: {{ actual_wpi_for_hybrid | tojson }},
+            borderColor: 'green',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointBackgroundColor: 'green',
+            spanGaps: true,
+        },
+        {
+            label: 'Hybrid Forecast WPI',
+            data: {{ hybrid_forecast_prices | tojson }},
+            borderColor: 'blue',
+            backgroundColor: 'transparent',
+            borderDash: [5,5],
+            borderWidth: 2,
+            pointRadius: 4,
+            pointBackgroundColor: 'blue',
+            spanGaps: true,
+        },
+        {
+            label: 'ARIMA Forecast',
+            data: {{ forecasts['arima'] | map(attribute='WPI') | list | tojson }},
+            borderColor: 'orange',
+            backgroundColor: 'transparent',
+            borderDash: [10,5],
+            borderWidth: 2,
+            pointRadius: 4,
+            pointBackgroundColor: 'orange',
+            spanGaps: true,
+        },
+        {
+            label: 'SARIMA Forecast',
+            data: {{ forecasts['sarima'] | map(attribute='WPI') | list | tojson }},
+            borderColor: 'purple',
+            backgroundColor: 'transparent',
+            borderDash: [2,2],
+            borderWidth: 2,
+            pointRadius: 4,
+            pointBackgroundColor: 'purple',
+            spanGaps: true,
+        },
+        {
+            label: 'XGBoost Forecast',
+            data: {{ forecasts['xgboost'] | map(attribute='WPI') | list | tojson }},
+            borderColor: 'red',
+            backgroundColor: 'transparent',
+            borderDash: [5,2],
+            borderWidth: 2,
+            pointRadius: 4,
+            pointBackgroundColor: 'red',
+            spanGaps: true,
+        }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+        legend: {
+            position: 'top',
+        },
+        title: {
+            display: true,
+            text: '📈 Actual vs Forecasts (WPI)'
+        }
+        },
+        scales: {
+        y: {
+            title: {
+            display: true,
+            text: 'WPI (Price Index)'
+            }
+        },
+        x: {
+            title: {
+            display: true,
+            text: 'Month'
+            }
+        }
+        }
+    }
+    });
+
+    // Dark Mode Toggle
+    document.getElementById("darkToggle").addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+    hybridChart.update();
+    });
+
+    // Export Table as CSV
+    document.getElementById("exportCsv").addEventListener("click", () => {
+    const table = document.getElementById("forecastTable");
+    let csv = [];
+    for (let row of table.rows) {
+        let rowData = [];
+        for (let cell of row.cells) {
+        rowData.push(cell.innerText);
+        }
+        csv.push(rowData.join(","));
+    }
+    const blob = new Blob([csv.join("\n")], { type: 'text/csv' });
+    const link = document.createElement('a');
+    link.href = window.URL.createObjectURL(blob);
+    link.download = "{{ commodity }}_forecast_table.csv";
+    link.click();
+    });
+    </script>
+
+    </body>
+    </html>

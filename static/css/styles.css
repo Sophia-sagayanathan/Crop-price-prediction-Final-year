@@ -1,0 +1,102 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+  }
+  
+  /* Crop Forecast Card */
+  .card {
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  }
+  
+  /* Crop Image Styling */
+  .crop-image {
+    width: 100%;
+    max-width: 280px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  /* Section Headings */
+  .section-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  /* Icon beside title (e.g. 📈 or 🌍) */
+  .section-title i, .section-title span.emoji {
+    font-size: 1.2rem;
+  }
+  
+  /* Toggle Buttons */
+  .btn-check:checked + .btn {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+  }
+  
+  .btn-outline-warning,
+  .btn-outline-danger,
+  .btn-outline-success,
+  .btn-outline-dark {
+    font-weight: 500;
+    transition: 0.2s ease-in-out;
+  }
+  
+  .btn-outline-warning:hover,
+  .btn-outline-danger:hover,
+  .btn-outline-success:hover,
+  .btn-outline-dark:hover {
+    transform: scale(1.02);
+  }
+  .dark-mode {
+    background-color: #121212 !important;
+    color: #f1f1f1;
+  }
+
+  /* Dark mode adjustments to specific elements */
+  .dark-mode .btn-outline-dark {
+      background-color: #f1f1f1;
+      color: #121212;
+  }
+
+  /* Adjust card and table styles in dark mode */
+  .dark-mode .card, .dark-mode table {
+      background-color: #1a1a1a;
+      color: #fff;
+  }
+
+
+  
+  /* General List Styling Reset */
+  ul {
+    padding-left: 1rem;
+    list-style-type: none;
+  }
+  
+  li {
+    margin-bottom: 0.25rem;
+  }
+  
+  /* Chart Section */
+  canvas {
+    max-height: 400px;
+  }
+  
+  /* Responsive Padding for Chart Container */
+  @media (max-width: 768px) {
+    .crop-image {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+  

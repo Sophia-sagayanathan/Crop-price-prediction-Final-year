@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_fc2b255cf7ea470cea0d87ee05aaa80f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_fc2b255cf7ea470cea0d87ee05aaa80f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_fc2b255cf7ea470cea0d87ee05aaa80f = L.map(
+                "map_fc2b255cf7ea470cea0d87ee05aaa80f",
+                {
+                    center: [23.2599, 77.4126],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e76e9603b59042de47d2f14c48c4ea1c = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e76e9603b59042de47d2f14c48c4ea1c.addTo(map_fc2b255cf7ea470cea0d87ee05aaa80f);
+        
+    
+            var circle_marker_f7ac79c4f437f0682c3ad03be7405761 = L.circleMarker(
+                [28.7041, 77.1025],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_fc2b255cf7ea470cea0d87ee05aaa80f);
+        
+    
+        var popup_f7d0482ccab52d8b0e5825511a4c4234 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7cea747198ae0150766a8c33ddb9bef9 = $(`<div id="html_7cea747198ae0150766a8c33ddb9bef9" style="width: 100.0%; height: 100.0%;">Delhi: ₹2500 per Qtl</div>`)[0];
+                popup_f7d0482ccab52d8b0e5825511a4c4234.setContent(html_7cea747198ae0150766a8c33ddb9bef9);
+            
+        
+
+        circle_marker_f7ac79c4f437f0682c3ad03be7405761.bindPopup(popup_f7d0482ccab52d8b0e5825511a4c4234)
+        ;
+
+        
+    
+    
+            var circle_marker_cc8a971491057426bfbc621ba21260c4 = L.circleMarker(
+                [19.076, 72.8777],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_fc2b255cf7ea470cea0d87ee05aaa80f);
+        
+    
+        var popup_0525731eadb8ff745dae21f86fbfb2f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_96cc42fff294b74ffa7e7fa7ecef757b = $(`<div id="html_96cc42fff294b74ffa7e7fa7ecef757b" style="width: 100.0%; height: 100.0%;">Mumbai: ₹2300 per Qtl</div>`)[0];
+                popup_0525731eadb8ff745dae21f86fbfb2f7.setContent(html_96cc42fff294b74ffa7e7fa7ecef757b);
+            
+        
+
+        circle_marker_cc8a971491057426bfbc621ba21260c4.bindPopup(popup_0525731eadb8ff745dae21f86fbfb2f7)
+        ;
+
+        
+    
+    
+            var circle_marker_bf0fb28705499569c3a653e921a202d5 = L.circleMarker(
+                [22.5726, 88.3639],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_fc2b255cf7ea470cea0d87ee05aaa80f);
+        
+    
+        var popup_8c9ca0daca2b685144782fd08d2d7662 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c0e3cf8bbf10af042737ac2027493fcf = $(`<div id="html_c0e3cf8bbf10af042737ac2027493fcf" style="width: 100.0%; height: 100.0%;">Kolkata: ₹2700 per Qtl</div>`)[0];
+                popup_8c9ca0daca2b685144782fd08d2d7662.setContent(html_c0e3cf8bbf10af042737ac2027493fcf);
+            
+        
+
+        circle_marker_bf0fb28705499569c3a653e921a202d5.bindPopup(popup_8c9ca0daca2b685144782fd08d2d7662)
+        ;
+
+        
+    
+    
+            var circle_marker_2e2abb76723ec10df37195c9738c6eb6 = L.circleMarker(
+                [13.0827, 80.2707],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_fc2b255cf7ea470cea0d87ee05aaa80f);
+        
+    
+        var popup_3da4ba0af851d7727d60b44b4128aa59 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bc0d384ba9376c8f884b3c043c9b0fcf = $(`<div id="html_bc0d384ba9376c8f884b3c043c9b0fcf" style="width: 100.0%; height: 100.0%;">Chennai: ₹2200 per Qtl</div>`)[0];
+                popup_3da4ba0af851d7727d60b44b4128aa59.setContent(html_bc0d384ba9376c8f884b3c043c9b0fcf);
+            
+        
+
+        circle_marker_2e2abb76723ec10df37195c9738c6eb6.bindPopup(popup_3da4ba0af851d7727d60b44b4128aa59)
+        ;
+
+        
+    
+    
+            var circle_marker_e28247994e50edff9c8c35822e7f42b0 = L.circleMarker(
+                [12.9716, 77.5946],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_fc2b255cf7ea470cea0d87ee05aaa80f);
+        
+    
+        var popup_8abe87bcc8a464f2add3f872908c2b27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aacda828b5c59df1e43d7efefbf1d2d6 = $(`<div id="html_aacda828b5c59df1e43d7efefbf1d2d6" style="width: 100.0%; height: 100.0%;">Bangalore: ₹2600 per Qtl</div>`)[0];
+                popup_8abe87bcc8a464f2add3f872908c2b27.setContent(html_aacda828b5c59df1e43d7efefbf1d2d6);
+            
+        
+
+        circle_marker_e28247994e50edff9c8c35822e7f42b0.bindPopup(popup_8abe87bcc8a464f2add3f872908c2b27)
+        ;
+
+        
+    
+</script>
+</html>

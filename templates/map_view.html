@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ crop|capitalize }} - Growing Regions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <!-- Font & Styling -->
+    <style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Lora', serif;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #1b5e20;
+}
+
+a.back-btn {
+    background-color: #66bb6a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+a.back-btn:hover {
+    background-color: #388e3c;
+}
+
+#map {
+    height: 85vh;
+    border: 3px solid #a5d6a7;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);
+}
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Optional: Dark mode toggle (if needed) */
+        .dark-toggle {
+            float: right;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            margin-top: -35px;
+        }
+
+        .dark-mode {
+            background-color: #1e1e1e;
+            color: #eee;
+        }
+
+        .dark-mode a.back-btn {
+            background-color: #424242;
+            color: #fff;
+        }
+
+        .dark-mode a.back-btn:hover {
+            background-color: #616161;
+        }
+
+        .dark-mode #map {
+            box-shadow: 0 4px 16px rgba(255,255,255,0.1);
+        }
+
+        .back-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-size: 20px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 114, 255, 0.4);
+    background: linear-gradient(135deg, #0072ff, #00c6ff);
+}
+
+.button-wrapper {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('view_crops') }}" class="back-btn" >⬅ Back to View Crops</a>
+        <div class="dark-toggle" onclick="toggleDarkMode()">🌓 Toggle Dark Mode</div>
+
+        <h2>{{ crop|capitalize }} - Growing Regions</h2>
+        <div id="map"></div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Flask Data -->
+    <script>
+        const cropLocations = {{ locations | tojson | safe }};
+        const pricesByState = {{ prices_by_state | tojson | safe }};
+        const cropName = "{{ crop|capitalize }}";
+    </script>
+
+    <!-- Map Logic -->
+    <script>
+        const map = L.map('map').setView([22.9734, 78.6569], 5);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        let geojsonLayer;
+
+        fetch('/static/india_states.geojson')
+            .then(response => response.json())
+            .then(geojsonData => {
+                geojsonLayer = L.geoJSON(geojsonData, {
+                    style: function (feature) {
+                        const stateName = feature.properties.NAME_1;
+                        const isGrowing = cropLocations.includes(stateName);
+                        return {
+                            fillColor: isGrowing ? "#4CAF50" : "#e0e0e0",
+                            weight: 1,
+                            opacity: 1,
+                            color: 'white',
+                            fillOpacity: 0.7
+                        };
+                    },
+                    onEachFeature: function (feature, layer) {
+                        const stateName = feature.properties.NAME_1;
+                        const isGrowing = cropLocations.includes(stateName);
+                        const price = pricesByState[stateName];
+
+                        let popupContent = `<strong>${stateName}</strong><br>`;
+                        popupContent += `${cropName} is ${isGrowing ? '' : '<em>not</em>'} grown here.<br>`;
+                        if (price) {
+                            popupContent += `Current Price: ₹${price}`;
+                        }
+
+                        layer.bindPopup(popupContent);
+
+                        layer.on({
+                            mouseover: function (e) {
+                                e.target.setStyle({
+                                    weight: 3,
+                                    color: '#555',
+                                    fillOpacity: 0.9
+                                });
+                                e.target.openPopup();
+                                e.target.bringToFront();
+                            },
+                            mouseout: function (e) {
+                                geojsonLayer.resetStyle(e.target);
+                                e.target.closePopup();
+                            }
+                        });
+                    }
+                }).addTo(map);
+            })
+            .catch(error => {
+                console.error('Error loading GeoJSON:', error);
+                alert('Could not load map data.');
+            });
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</body>
+</html>

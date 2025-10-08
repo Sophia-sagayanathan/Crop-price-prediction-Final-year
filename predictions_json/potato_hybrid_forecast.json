@@ -1,0 +1,251 @@
+{
+    "crop_name": "potato_hybrid",
+    "arima": [
+        {
+            "date": "2025-04-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-05-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-06-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-07-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-08-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-09-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-10-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-11-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-12-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-01-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-02-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-03-01",
+            "WPI": null,
+            "estimated_price": null
+        }
+    ],
+    "sarima": [
+        {
+            "date": "2025-04-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-05-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-06-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-07-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-08-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-09-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-10-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-11-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-12-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-01-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-02-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-03-01",
+            "WPI": null,
+            "estimated_price": null
+        }
+    ],
+    "xgboost": [
+        {
+            "date": "2025-04-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-05-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-06-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-07-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-08-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-09-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-10-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-11-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-12-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-01-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-02-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-03-01",
+            "WPI": null,
+            "estimated_price": null
+        }
+    ],
+    "hybrid": [
+        {
+            "date": "2025-04-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-05-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-06-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-07-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-08-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-09-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-10-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-11-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2025-12-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-01-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-02-01",
+            "WPI": null,
+            "estimated_price": null
+        },
+        {
+            "date": "2026-03-01",
+            "WPI": null,
+            "estimated_price": null
+        }
+    ]
+}

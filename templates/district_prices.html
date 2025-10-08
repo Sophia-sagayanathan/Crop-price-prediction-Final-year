@@ -1,0 +1,65 @@
+<!-- templates/district_prices.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ commodity }} Prices - District Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { height: 600px; width: 100%; }
+        body { font-family: Arial, sans-serif; }
+    </style>
+</head>
+<body>
+    <h2>{{ commodity }} Prices by District</h2>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        const districtPrices = {{ prices | tojson }};
+        const map = L.map('map').setView([10.7905, 78.7047], 7);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        fetch('/static/geo/TamilNadu.geojson')
+            .then(res => res.json())
+            .then(geojson => {
+                L.geoJSON(geojson, {
+                    onEachFeature: function (feature, layer) {
+                        const districtName = feature.properties.NAME_2.toLowerCase();
+                        const price = districtPrices[districtName];
+                        const tooltipText = price !== undefined
+                            ? `${feature.properties.NAME_2}: ₹${price}`
+                            : `${feature.properties.NAME_2}: Data Not Available`;
+
+                        layer.bindTooltip(tooltipText, { direction: 'top' });
+
+                        layer.on({
+                            mouseover: function (e) {
+                                e.target.setStyle({
+                                    weight: 2,
+                                    color: '#666',
+                                    fillOpacity: 0.9
+                                });
+                            },
+                            mouseout: function (e) {
+                                geojsonLayer.resetStyle(e.target);
+                            }
+                        });
+                    },
+                    style: function (feature) {
+                        return {
+                            fillColor: '#69b3a2',
+                            weight: 1,
+                            opacity: 1,
+                            color: '#fff',
+                            fillOpacity: 0.7
+                        };
+                    }
+                }).addTo(map);
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+date,WPI,model,type
+2025-04-01,157.33658,xgboost,forecast
+2025-05-01,157.08519,xgboost,forecast
+2025-06-01,152.92065,xgboost,forecast
+2025-07-01,150.04604,xgboost,forecast
+2025-08-01,146.95464,xgboost,forecast
+2025-09-01,142.95718,xgboost,forecast
+2025-10-01,141.30933,xgboost,forecast
+2025-11-01,141.64795,xgboost,forecast
+2025-12-01,143.64381,xgboost,forecast
+2026-01-01,137.33772,xgboost,forecast
+2026-02-01,151.38202,xgboost,forecast
+2026-03-01,156.74106,xgboost,forecast

@@ -1,0 +1,20 @@
+<!-- templates/schemes_list.html 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }} - Agricultural Schemes</title>
+</head>
+<body>
+    <h1>{{ title }} Schemes</h1>
+    <ul>
+        {% for scheme in schemes %}
+            <li>
+                <a href="{{ scheme.link }}" target="_blank">{{ scheme.name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('scheme_categories') }}">Back to Scheme Categories</a>
+</body>
+</html>
+-->

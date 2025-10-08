@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Government Schemes by Category</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #3498db;
+            --bg: #f4f6f8;
+            --text: #2c3e50;
+            --muted: #555;
+            --card-bg: #fff;
+            --link: #2980b9;
+            --border: #ddd;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark {
+            --bg: #1e1e2f;
+            --text: #f1f1f1;
+            --muted: #ccc;
+            --card-bg: #2a2a3f;
+            --link: #81c1ff;
+            --border: #444;
+            --shadow: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .toolbar {
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            flex: 1;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .toggle-mode {
+            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .category-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 8px var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .category-card h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background: #fdfdfd;
+            color: var(--text);
+            border: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+
+        body.dark li {
+            background: #333;
+        }
+
+        li:hover {
+            background: #f0f8ff;
+        }
+
+        li strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        li em {
+            color: var(--muted);
+            display: inline-block;
+            margin-top: 0.3rem;
+        }
+
+        li a {
+            color: var(--link);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        li a:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Government Schemes by Category</h1>
+
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search schemes by name or eligibility...">
+        </div>
+        <button class="toggle-mode" onclick="toggleMode()">🌓 Toggle Mode</button>
+    </div>
+
+    <div class="tabs" id="categoryTabs">
+        <div class="tab active" data-category="all">All</div>
+        {% for cat in categories %}
+            <div class="tab" data-category="{{ cat.name }}">{{ cat.name }}</div>
+        {% endfor %}
+    </div>
+
+    <div id="schemeContainer">
+        {% for cat in categories %}
+            <div class="category-card" data-category="{{ cat.name }}" style="border-left-color: {{ cat.color | default('#3498db') }}">
+                <h2>{{ cat.icon }} {{ cat.name }}</h2>
+                {% if cat.schemes %}
+                    <ul>
+                        {% for scheme in cat.schemes %}
+                            <li class="scheme-item">
+                                <strong>{{ scheme.name }}</strong>
+                                {{ scheme.benefit }}<br>
+                                <em>For: {{ scheme.for }}</em><br>
+                                <a href="{{ scheme.link }}" target="_blank">More Info →</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="no-schemes">No schemes listed.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('search');
+        const schemeItems = document.querySelectorAll('.scheme-item');
+        const tabs = document.querySelectorAll('.tab');
+        const cards = document.querySelectorAll('.category-card');
+
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            schemeItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const category = tab.dataset.category;
+
+                cards.forEach(card => {
+                    card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+                });
+            });
+        });
+
+        function toggleMode() {
+            document.body.classList.toggle('dark');
+        }
+    </script>
+</body>
+</html>
